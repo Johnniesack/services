@@ -1,0 +1,10 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { useState } from "react";
+
+export default function SourcingRequest() {
+  const [sent, setSent] = useState(false);
+  return <main className="request-page"><header className="request-nav"><Link href="/" className="logo">Krifth<span>.</span></Link><Link href="/" className="back-link"><ArrowLeft size={15} /> Back home</Link></header><div className="request-layout"><section className="request-intro"><p className="eyebrow green">Krifth sourcing assistance</p><h1>Tell us what<br /><em>you need.</em></h1><p>We’ll help you find the right suppliers, makers and service partners so you can spend more time building your business.</p><div className="request-points"><span><CheckCircle2 size={16} />Tell us about your project</span><span><CheckCircle2 size={16} />We research suitable providers</span><span><CheckCircle2 size={16} />Get a considered shortlist</span></div></section><section className="request-card">{sent ? <div className="success-state"><CheckCircle2 size={42} /><h2>Request received.</h2><p>We’ll be in touch soon to learn more about what you’re building.</p><Link href="/" className="button button-dark">Back to home</Link></div> : <form onSubmit={(e) => { e.preventDefault(); setSent(true); }}><label>Your name<input required placeholder="e.g. Ama Mensah" /></label><label>Work email<input required type="email" placeholder="you@company.com" /></label><label>What do you need help with?<select defaultValue=""><option value="" disabled>Select a service</option><option>Finding a supplier</option><option>Manufacturing</option><option>Packaging</option><option>Printing or branding</option><option>Something else</option></select></label><label>Tell us a little more<textarea required rows={4} placeholder="What are you trying to make or source?" /></label><button className="button button-dark" type="submit">Send request <ArrowRight size={16} /></button><p className="form-note">Sourcing assistance is a paid service. We’ll discuss the details before we begin.</p></form>}</section></div></main>;
+}
